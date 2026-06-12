@@ -18,6 +18,37 @@ struct Equipo
     char estado[20];
 };
 
+struct Equipo equipoRegistrado;
+int tieneRegistro = 0;
+
+void registrarEquipo()
+{
+    printf("\n--- Registrar Nuevo Equipo ---\n");
+
+    printf("Ingrese el codigo del equipo: ");
+    fgets(equipoRegistrado.codigo, sizeof(equipoRegistrado.codigo), stdin);
+    equipoRegistrado.codigo[strcspn(equipoRegistrado.codigo, "\n")] = '\0';
+
+    printf("Ingrese el nombre del equipo: ");
+    fgets(equipoRegistrado.nombre, sizeof(equipoRegistrado.nombre), stdin);
+    equipoRegistrado.nombre[strcspn(equipoRegistrado.nombre, "\n")] = '\0';
+
+    printf("Ingrese la marca del equipo: ");
+    fgets(equipoRegistrado.marca, sizeof(equipoRegistrado.marca), stdin);
+    equipoRegistrado.marca[strcspn(equipoRegistrado.marca, "\n")] = '\0';
+
+    printf("Ingrese el precio del equipo: Q. ");
+    scanf("%f", &equipoRegistrado.precio);
+    getchar();
+
+    printf("Ingrese el estado del equipo (Nuevo/Usado/Dañado): ");
+    fgets(equipoRegistrado.estado, sizeof(equipoRegistrado.estado), stdin);
+    equipoRegistrado.estado[strcspn(equipoRegistrado.estado, "\n")] = '\0';
+
+    tieneRegistro = 1;
+    printf("\nEquipo registrado exitosamente en la memoria.\n");
+}
+
 int main()
 {
     int opcion;
@@ -38,7 +69,7 @@ int main()
         switch (opcion)
         {
         case 1:
-            printf("\nRegistrar equipo\n");
+            registrarEquipo();
             printf("Presione Enter para continuar...");
             getchar();
             break;
