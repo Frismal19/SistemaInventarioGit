@@ -9,8 +9,7 @@ Fecha: 12-06-26
 #include <stdlib.h>
 #include <string.h>
 
-struct Equipo
-{
+struct Equipo{
     char codigo[10];
     char nombre[50];
     char marca[20];
@@ -18,12 +17,37 @@ struct Equipo
     char estado[20];
 };
 
-int main()
+struct Equipo equipoRegistrado;
+int conRegistro = 0; 
+
+void mostrarEquipo()
 {
+    printf("\n--- Datos del Equipo Registrado ---\n");
+    
+    conRegistro = 1; 
+
+    if (conRegistro == 1)
+    {
+        strcpy(equipoRegistrado.codigo, "EQ-01");
+        strcpy(equipoRegistrado.nombre, "Laptop");
+        strcpy(equipoRegistrado.marca, "Dell");
+        equipoRegistrado.precio = 5500.00;
+        strcpy(equipoRegistrado.estado, "Nuevo");
+
+        printf("Codigo: %s\n", equipoRegistrado.codigo);
+        printf("Nombre: %s\n", equipoRegistrado.nombre);
+        printf("Marca: %s\n", equipoRegistrado.marca);
+        printf("Precio: Q. %.2f\n", equipoRegistrado.precio);
+        printf("Estado: %s\n", equipoRegistrado.estado);
+    } else{
+        printf("No hay ningun equipo registrado en el sistema.\n");
+    }
+}
+
+int main(){
     int opcion;
 
-    do
-    {
+    do{
         system("cls");
         printf("---- Sistema de Inventario Git ----\n");
         printf("1. Registrar equipo\n");
@@ -43,7 +67,7 @@ int main()
             getchar();
             break;
         case 2:
-            printf("\nMostrar equipo registrado\n");
+            mostrarEquipo();
             printf("Presione Enter para continuar...");
             getchar();
             break;
