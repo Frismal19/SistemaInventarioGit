@@ -19,7 +19,7 @@ struct Equipo
 };
 
 struct Equipo equipoRegistrado;
-int tieneRegistro = 0;
+int conRegistro = 0;
 
 void registrarEquipo()
 {
@@ -45,8 +45,26 @@ void registrarEquipo()
     fgets(equipoRegistrado.estado, sizeof(equipoRegistrado.estado), stdin);
     equipoRegistrado.estado[strcspn(equipoRegistrado.estado, "\n")] = '\0';
 
-    tieneRegistro = 1;
-    printf("\nEquipo registrado exitosamente en la memoria.\n");
+    conRegistro = 1;
+    printf("\nEquipo registrado correctamente en la memoria\n");
+}
+
+void mostrarEquipo()
+{
+    printf("\n--- Datos del Equipo Registrado ---\n");
+
+    if (conRegistro == 1)
+    {
+        printf("Codigo: %s\n", equipoRegistrado.codigo);
+        printf("Nombre: %s\n", equipoRegistrado.nombre);
+        printf("Marca: %s\n", equipoRegistrado.marca);
+        printf("Precio: Q. %.2f\n", equipoRegistrado.precio);
+        printf("Estado: %s\n", equipoRegistrado.estado);
+    }
+    else
+    {
+        printf("No hay ningun equipo registrado en el sistema.\n");
+    }
 }
 
 int main()
@@ -74,7 +92,7 @@ int main()
             getchar();
             break;
         case 2:
-            printf("\nMostrar equipo registrado\n");
+            mostrarEquipo();
             printf("Presione Enter para continuar...");
             getchar();
             break;
@@ -98,6 +116,5 @@ int main()
             break;
         }
     } while (opcion != 5);
-
     return 0;
 }
